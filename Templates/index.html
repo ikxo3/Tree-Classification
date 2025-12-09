@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaf Classification - AI Tree Identifier</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <h1>Leaf Classification AI</h1>
+            </div>
+            <p class="subtitle">Upload a leaf image and let AI identify the tree species</p>
+        </header>
+
+        <main class="main-content">
+            <div class="upload-section">
+                <div class="upload-area" id="dropArea">
+                    <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                    <h3>Drag & Drop Your Leaf Image</h3>
+                    <p>or click to browse files</p>
+                    <p class="formats">Supported formats: JPG, PNG, JPEG</p>
+                    <input type="file" id="imageInput" accept="image/*" hidden>
+                    <button class="browse-btn" onclick="document.getElementById('imageInput').click()">
+                        <i class="fas fa-folder-open"></i> Browse Files
+                    </button>
+                </div>
+                
+                <div class="preview-section">
+                    <h3><i class="fas fa-image"></i> Image Preview</h3>
+                    <div class="image-preview" id="imagePreview">
+                        <div class="placeholder">
+                            <i class="fas fa-leaf"></i>
+                            <p>No image selected</p>
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <button class="btn analyze-btn" id="analyzeBtn" disabled>
+                            <i class="fas fa-search"></i> Analyze Leaf
+                        </button>
+                        <button class="btn clear-btn" id="clearBtn" disabled>
+                            <i class="fas fa-trash"></i> Clear
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-section" id="resultsSection">
+                <h2><i class="fas fa-chart-line"></i> Analysis Results</h2>
+                <div class="results-container">
+                    <div class="loading" id="loading">
+                        <div class="spinner"></div>
+                        <p>Analyzing leaf image...</p>
+                    </div>
+                    
+                    <div class="results-content" id="resultsContent">
+                        <div class="result-card">
+                            <div class="result-header">
+                                <i class="fas fa-tree"></i>
+                                <h3>Tree Species</h3>
+                            </div>
+                            <div class="result-value" id="treeSpecies">-</div>
+                        </div>
+                        
+                        <div class="result-card">
+                            <div class="result-header">
+                                <i class="fas fa-percentage"></i>
+                                <h3>Confidence Level</h3>
+                            </div>
+                            <div class="result-value">
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" id="confidenceFill"></div>
+                                </div>
+                                <span id="confidenceValue">0%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="result-card">
+                            <div class="result-header">
+                                <i class="fas fa-hashtag"></i>
+                                <h3>Class ID</h3>
+                            </div>
+                            <div class="result-value" id="classId">-</div>
+                        </div>
+                        
+                        <div class="result-card">
+                            <div class="result-header">
+                                <i class="fas fa-check-circle"></i>
+                                <h3>Status</h3>
+                            </div>
+                            <div class="result-value" id="status">Waiting for image...</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="response-details">
+                    <h3><i class="fas fa-code"></i> API Response</h3>
+                    <div class="response-box">
+                        <pre id="responseJson">{
+  "status": "No data yet"
+}</pre>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Powered by Django & YOLO AI Model</p>
+            <p class="api-info">
+                <i class="fas fa-plug"></i> API Endpoint: 
+                <code>http://localhost:8000/classify-simple/</code>
+            </p>
+            <p class="instructions">
+                <i class="fas fa-info-circle"></i> 
+                Upload a clear image of a leaf for best results
+            </p>
+        </footer>
+    </div>
+
+    <script src="../static/js/script.js"></script>
+</body>
+</html>
