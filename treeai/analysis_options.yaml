@@ -1,0 +1,40 @@
+# This file configures the analyzer, which statically analyzes Dart code to
+# check for errors, warnings, and lints.
+
+# Remove or comment out the problematic includes
+# include: package:lints/core.yaml
+
+analyzer:
+  errors:
+    unused_import: warning
+    dead_code: warning
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+
+# Alternatively, use the Flutter recommended lints
+include: package:flutter_lints/flutter.yaml
+
+# Or use basic lints without the problematic ones
+linter:
+  rules:
+    # Good practices
+    - avoid_print
+    - avoid_renaming_method_parameters
+    - avoid_unused_constructor_parameters
+    - curly_braces_in_flow_control_structures
+    - empty_catches
+    - library_names
+    - library_prefixes
+    - no_leading_underscores_for_local_identifiers
+    - non_constant_identifier_names
+    - prefer_const_constructors
+    - prefer_const_declarations
+    - prefer_final_fields
+    - prefer_final_locals
+    - slash_for_doc_comments
+    - type_init_formals
+    - unnecessary_const
+    - unnecessary_new
+    - use_key_in_widget_constructors

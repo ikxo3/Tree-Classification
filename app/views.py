@@ -82,6 +82,7 @@ class SimpleLeafClassificationView(APIView):
             cv2.imwrite(temp_path, img)
             
             results = self.model.predict(source=temp_path, verbose=False)
+            print(self.model.names)
             
             pred_class = results[0].probs.top1
             class_name = results[0].names[pred_class]
